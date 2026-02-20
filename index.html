@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reconocimiento Facial Neural</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <h1>Reconocimiento Facial <span class="highlight">CNN</span></h1>
+            <p class="subtitle">Sistema de Acceso Inteligente</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- Video Feed Container -->
+            <div class="video-wrapper neumorphic-panel">
+                <video id="webcam" autoplay playsinline muted></video>
+                <canvas id="overlay"></canvas>
+            </div>
+
+            <!-- Status / Info Panel -->
+            <aside class="status-panel neumorphic-panel">
+                <div class="status-header">
+                    <h2>Estado</h2>
+                    <div id="status-indicator" class="indicator scanning"></div>
+                </div>
+
+                <div class="recognition-result">
+                    <div class="avatar-placeholder neumorphic-inset">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="info-text">
+                        <h3 id="person-name">Escaneando...</h3>
+                        <p id="confidence-level">Confianza: --%</p>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="btn-toggle-camera" class="neumorphic-btn">
+                        Detener Cámara
+                    </button>
+                </div>
+            </aside>
+
+        </main>
+
+        <footer>
+            <p>Sistema impulsado por TensorFlow.js</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
